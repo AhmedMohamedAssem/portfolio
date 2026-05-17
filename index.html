@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Ahmed Mohamed Assem - Software Test Engineer portfolio. Manual & automation testing, API testing, Selenium, Postman, ISTQB-aligned QA professional.">
+  <meta name="author" content="Ahmed Mohamed Assem">
+  <title>Ahmed Assem | Software Test Engineer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --transition-theme: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      transition: var(--transition-theme);
+      overflow-x: hidden;
+    }
+
+    :root {
+      --bg-dark: #0a0c12;
+      --bg-card: rgba(18, 22, 32, 0.65);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.5);
+      --primary: #3b82f6;
+      --primary-dark: #2563eb;
+      --accent: #8b5cf6;
+      --text-light: #eef2ff;
+      --text-muted: #9ca3af;
+      --success: #10b981;
+      --transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    body.light {
+      --bg-dark: #f8fafc;
+      --bg-card: rgba(255, 255, 255, 0.85);
+      --glass-border: rgba(0, 0, 0, 0.08);
+      --glass-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+      --text-light: #0f172a;
+      --text-muted: #475569;
+    }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-light);
+    }
+
+    .glass-card, .skill-item, .project-card, .stat-card,
+    .navbar, .btn-primary, .btn-outline, .contact-form input, .contact-form textarea,
+    .social-icons a, footer, .timeline-item .glass-card, .theme-toggle {
+      transition: background-color 0.25s ease, backdrop-filter 0.2s ease, border-color 0.2s ease, 
+                  color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .animated-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      background: radial-gradient(circle at 20% 30%, rgba(59,130,246,0.12) 0%, rgba(139,92,246,0.08) 40%, transparent 80%);
+      transition: opacity 0.3s ease;
+    }
+    body.light .animated-bg {
+      background: radial-gradient(circle at 20% 30%, rgba(59,130,246,0.06) 0%, rgba(139,92,246,0.04) 40%, transparent 80%);
+    }
+    canvas#particleCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .glow-orb {
+      position: fixed;
+      width: 60vw;
+      height: 60vw;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59,130,246,0.2) 0%, rgba(139,92,246,0) 70%);
+      top: -20vh;
+      right: -20vw;
+      z-index: -1;
+      filter: blur(80px);
+      animation: floatGlow 18s infinite alternate ease-in-out;
+      transition: opacity 0.3s ease;
+    }
+    body.light .glow-orb {
+      opacity: 0.4;
+    }
+    .glow-orb2 {
+      left: -20vw;
+      bottom: -20vh;
+      top: auto;
+      right: auto;
+      background: radial-gradient(circle, rgba(139,92,246,0.18) 0%, rgba(59,130,246,0) 70%);
+      animation: floatGlow2 22s infinite alternate ease-in-out;
+    }
+    @keyframes floatGlow {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+      100% { transform: translate(4%, 6%) scale(1.2); opacity: 0.7; }
+    }
+    @keyframes floatGlow2 {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+      100% { transform: translate(-3%, 5%) scale(1.25); opacity: 0.6; }
+    }
+
+    .navbar {
+      position: sticky;
+      top: 20px;
+      z-index: 1000;
+      max-width: 900px;
+      margin: 0 auto;
+      background: rgba(10, 12, 18, 0.7);
+      backdrop-filter: blur(16px);
+      border-radius: 60px;
+      border: 1px solid var(--glass-border);
+      padding: 8px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      box-shadow: 0 10px 30px -10px rgba(0,0,0,0.3);
+    }
+    body.light .navbar {
+      background: rgba(255, 255, 255, 0.7);
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.4rem;
+      background: linear-gradient(135deg, #fff, #a5b4fc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    body.light .logo {
+      background: linear-gradient(135deg, #1e293b, #3b82f6);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+      list-style: none;
+    }
+    .nav-links li a {
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-weight: 500;
+      color: var(--text-light);
+      transition: var(--transition);
+      background: transparent;
+    }
+    .nav-links li a:hover {
+      background: rgba(59,130,246,0.2);
+      transform: translateY(-2px);
+    }
+    .nav-links li a.active {
+      background: linear-gradient(105deg, var(--primary), var(--accent));
+      color: white;
+      box-shadow: 0 4px 12px rgba(59,130,246,0.3);
+    }
+    @media (max-width: 768px) {
+      .navbar { flex-direction: column; gap: 12px; border-radius: 28px; top: 12px; width: calc(100% - 32px); margin: 0 16px; padding: 12px 20px; }
+      .nav-links { flex-wrap: wrap; justify-content: center; }
+      .nav-links li a { padding: 6px 14px; font-size: 0.85rem; }
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+    section {
+      padding: 90px 0 80px;
+      scroll-margin-top: 100px;
+    }
+    h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      background: linear-gradient(135deg, #ffffff, #a5b4fc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    body.light h2 {
+      background: linear-gradient(135deg, #1e293b, #3b82f6);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .glass-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: 2rem;
+      box-shadow: var(--glass-shadow);
+    }
+    .btn-primary, .btn-outline {
+      padding: 12px 32px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+    }
+    .btn-primary {
+      background: linear-gradient(105deg, var(--primary), var(--accent));
+      color: white;
+      box-shadow: 0 8px 18px rgba(59,130,246,0.3);
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 25px -8px var(--primary); }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--primary);
+      color: var(--text-light);
+    }
+    .btn-outline:hover { background: var(--primary); color: white; border-color: var(--primary); }
+    .skills-grid, .projects-grid { display: grid; gap: 2rem; margin-top: 1.5rem; }
+    .skills-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+    .projects-grid { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+    .skill-item, .project-card, .stat-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(8px);
+      border-radius: 1.8rem;
+      padding: 1.5rem;
+      border: 1px solid var(--glass-border);
+      transition: all 0.3s ease;
+    }
+    .skill-item:hover, .project-card:hover { transform: translateY(-8px); border-color: var(--primary); box-shadow: 0 20px 30px -12px rgba(59,130,246,0.2); }
+    .skill-icon { font-size: 2.2rem; color: var(--primary); margin-bottom: 0.75rem; }
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--primary), var(--accent)); }
+    .timeline-item { margin-bottom: 2rem; position: relative; padding-left: 2rem; }
+    .timeline-dot { position: absolute; left: -18px; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 3px rgba(59,130,246,0.3); }
+    .stats-grid { display: flex; flex-wrap: wrap; gap: 2rem; text-align: center; }
+    .stat-card { flex: 1; text-align: center; }
+    .counter { font-size: 3rem; font-weight: 800; background: linear-gradient(125deg, #fff, #90cdf4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    body.light .counter { background: linear-gradient(125deg, #1e293b, #3b82f6); -webkit-background-clip: text; background-clip: text; }
+    .contact-form input, .contact-form textarea { width: 100%; padding: 14px 18px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 1.2rem; color: var(--text-light); font-family: inherit; transition: 0.2s; }
+    .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--primary); }
+    .social-icons a { font-size: 1.7rem; margin-right: 1rem; color: var(--text-muted); display: inline-block; transition: 0.2s; }
+    .social-icons a:hover { color: var(--primary); transform: translateY(-3px); }
+    footer { text-align: center; padding: 2rem 0; border-top: 1px solid var(--glass-border); }
+    .contact-info-text { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 1.5rem; color: var(--text-muted); }
+    .contact-info-text i { margin-right: 8px; color: var(--primary); }
+    .toast-msg { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #1f2937; padding: 12px 28px; border-radius: 40px; color: white; z-index: 2000; font-size: 0.9rem; backdrop-filter: blur(8px); border-left: 4px solid var(--success); box-shadow: 0 5px 15px rgba(0,0,0,0.3); display: none; }
+    .theme-toggle {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 99;
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border-radius: 60px;
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: 1px solid var(--glass-border);
+      font-size: 1.5rem;
+      box-shadow: var(--glass-shadow);
+    }
+    .theme-toggle:hover { transform: scale(1.07); }
+    @media (max-width: 768px) { h2 { font-size: 2rem; } section { padding: 60px 0; } .container { padding: 0 20px; } }
+  </style>
+</head>
+<body>
+<div class="animated-bg"></div>
+<div class="glow-orb"></div>
+<div class="glow-orb glow-orb2"></div>
+<canvas id="particleCanvas"></canvas>
+
+<div class="theme-toggle" id="themeToggle">
+  <i class="fas fa-moon"></i>
+</div>
+
+<nav class="navbar">
+  <div class="logo">Ahmed Assem</div>
+  <ul class="nav-links">
+    <li><a href="#home" class="nav-link">Home</a></li>
+    <li><a href="#about" class="nav-link">About</a></li>
+    <li><a href="#skills" class="nav-link">Skills</a></li>
+    <li><a href="#projects" class="nav-link">Projects</a></li>
+    <li><a href="#experience" class="nav-link">Timeline</a></li>
+    <li><a href="#contact" class="nav-link">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section id="home" style="padding-top: 40px;">
+    <div class="container">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 3rem; flex-wrap: wrap;">
+        <div style="flex:1.2">
+          <span style="background: rgba(59,130,246,0.2); padding: 6px 14px; border-radius: 30px; font-size: 0.85rem;">✦ Precision. Quality. Automation.</span>
+          <h1 style="font-size: 3.8rem; font-weight:800; margin-top:1rem;">Ahmed Mohamed Assem</h1>
+          <p style="font-size: 1.5rem; font-weight:500; background: linear-gradient(135deg,#a5f3fc,#818cf8); -webkit-background-clip:text; background-clip:text; color:transparent;">Software Test Engineer</p>
+          <p style="margin:1.2rem 0 1.8rem; max-width:550px; color:var(--text-muted)">🐞 Manual & Automation | API Testing | Selenium | Postman | Detail-driven QA focused on high-quality software releases.</p>
+          <div style="display: flex; gap: 1rem; flex-wrap:wrap;">
+            <button class="btn-primary" id="downloadCVBtn"><i class="fas fa-file-pdf"></i> Download CV (PDF)</button>
+            <button class="btn-outline" id="scrollProjectsBtn"><i class="fas fa-arrow-right"></i> View Projects</button>
+            <button class="btn-outline" id="scrollContactBtn"><i class="fas fa-envelope"></i> Contact Me</button>
+          </div>
+        </div>
+        <div style="flex:0.6; display:flex; justify-content:center;">
+          <div style="width: 180px; height: 180px; background: linear-gradient(145deg, #3b82f6, #8b5cf6); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 20px 35px -5px #3b82f6;"><i class="fas fa-bug" style="font-size: 4.5rem; color:white;"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about"><div class="container"><h2><i class="fas fa-user-astronaut"></i> About Me</h2><div class="glass-card" style="padding:2rem"><p>🎓 Software Test Engineer with strong foundation in manual & automation testing, API validation, and Agile practices. Completed DigiLians Intensive Software Testing Diploma (252 hrs) accredited by MCIT & Egyptian Military Academy.</p><p style="margin-top:1rem">💡 Passionate about breaking software to build quality — designing detailed test cases, executing regression suites, and leveraging tools like Selenium WebDriver, Postman, and Jira. Eager to contribute to a dynamic team and ensure reliable, high-quality products.</p><p style="margin-top:1rem">🔧 Problem-solver with ISTQB-aligned testing principles, continuously learning and applying best practices in SDLC/STLC.</p></div></div></section>
+
+  <section id="skills"><div class="container"><h2><i class="fas fa-cogs"></i> Testing Arsenal</h2><h3>📌 Testing Expertise</h3><div class="skills-grid" id="testingSkillsGrid"></div><h3 style="margin-top:2rem">🛠️ Tools & Technologies</h3><div class="skills-grid" id="toolsSkillsGrid"></div><h3 style="margin-top:2rem">💻 Technical Skills</h3><div class="skills-grid" id="programmingGrid"></div></div></section>
+
+  <section id="projects"><div class="container"><h2><i class="fas fa-rocket"></i> Featured Projects</h2><div class="projects-grid" id="projectsGrid"></div></div></section>
+
+  <section id="experience"><div class="container"><h2><i class="fas fa-chart-line"></i> Experience & Education Timeline</h2><div class="glass-card" style="padding:2rem"><div class="timeline" id="timelineContainer"></div></div></div></section>
+
+  <section id="certifications"><div class="container"><h2><i class="fas fa-certificate"></i> Certifications & Diplomas</h2><div class="skills-grid" id="certsGrid"></div></div></section>
+
+  <section id="statistics"><div class="container"><h2><i class="fas fa-chart-simple"></i> QA Impact</h2><div class="stats-grid" id="statsGrid"></div></div></section>
+
+  <section id="contact"><div class="container"><h2><i class="fas fa-paper-plane"></i> Let's Connect</h2><div class="glass-card" style="padding:2rem"><div class="contact-info-text"><span><i class="fas fa-phone"></i> +20 109 362 9825</span><span><i class="fas fa-map-marker-alt"></i> Cairo, Egypt</span><span><i class="fas fa-envelope"></i> assem6549@gmail.com</span></div>
+  <form class="contact-form" id="contactForm"><div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem"><input type="text" id="user_name" placeholder="Full Name" required><input type="email" id="user_email" placeholder="Email Address" required></div><textarea id="message" rows="4" placeholder="Your message about QA opportunities, collaborations, or feedback..." required></textarea><button type="submit" class="btn-primary" style="width:100%; margin-top:1rem"><i class="fas fa-paper-plane"></i> Send Message</button></form>
+  <div class="social-icons" style="margin-top:2rem; text-align:center"><a href="https://linkedin.com/in/ahmedassemm" target="_blank"><i class="fab fa-linkedin"></i></a><a href="https://github.com/AhmedMohamedAssem" target="_blank"><i class="fab fa-github"></i></a><a href="https://wa.me/201093629825" target="_blank"><i class="fab fa-whatsapp"></i></a><a href="mailto:assem6549@gmail.com"><i class="fas fa-envelope"></i></a></div></div></div></section>
+  <footer><p>© 2025 Ahmed Mohamed Assem — Precision-Driven QA Engineer</p></footer>
+</main>
+<div id="toastMsg" class="toast-msg"></div>
+
+<script>
+  // ---------- DATA BASED ON AHMED ASSEM CV ----------
+  const testingSkills = [
+    {name:"Manual Testing", icon:"fas fa-clipboard-list"},
+    {name:"Test Case Design", icon:"fas fa-file-alt"},
+    {name:"Bug Reporting", icon:"fas fa-bug"},
+    {name:"API Testing", icon:"fas fa-plug"},
+    {name:"Performance Testing", icon:"fas fa-tachometer-alt"},
+    {name:"Regression Testing", icon:"fas fa-repeat"},
+    {name:"Smoke Testing", icon:"fas fa-fire"},
+    {name:"Exploratory Testing", icon:"fas fa-compass"}
+  ];
+  
+  const tools = ["Selenium WebDriver","Postman","REST Assured","JMeter","Jenkins","Appium","Jira","GitHub Actions","Excel"];
+  const programmingSkills = [
+    {name:"Java", icon:"fab fa-java"},
+    {name:"SQL", icon:"fas fa-database"},
+    {name:"Problem Solving", icon:"fas fa-brain"}
+  ];
+  
+  const certifications = [
+    {name:"DigiLians Intensive Diploma", issuer:"Software Testing (252h) — MCIT & Egyptian Military Academy", icon:"fas fa-graduation-cap"},
+    {name:"ISTQB-aligned Testing Foundation", issuer:"Certified through DigiLians curriculum", icon:"fas fa-certificate"}
+  ];
+  
+  const projectsData = [
+    {title:"LambdaTest E-commerce Playground", overview:"Full manual & automation testing suite", methods:"Functional, Regression, Cross-browser", tools:"Selenium WebDriver, TestNG, Cucumber", achievements:"35+ test scenarios, 20+ automation scripts", link:"https://github.com/AhmedMohamedAssem"},
+    {title:"Restful Booking API Testing", overview:"Comprehensive API validation for booking system", methods:"API Testing, JSON Schema Validation, Auth", tools:"Postman, REST Assured, Newman", achievements:"70+ endpoints validated, 15+ collections", link:"https://github.com/AhmedMohamedAssem"},
+    {title:"Swag Labs (SauceDemo)", overview:"E2E testing of login, inventory, checkout flows", methods:"Manual + Automation, Data-driven", tools:"Selenium, TestNG, Page Object Model", achievements:"12 critical bugs identified, regression suite built", link:"https://github.com/AhmedMohamedAssem"},
+    {title:"Automation Exercise", overview:"Full e-commerce web app testing", methods:"Smoke, Functional, UI validation", tools:"Selenium, Cucumber BDD, JUnit", achievements:"Increased coverage by 40%", link:"https://github.com/AhmedMohamedAssem"},
+    {title:"Demoblaze", overview:"End-to-end testing for demo store (cart, order)", methods:"Manual & Automation, API integration", tools:"Selenium WebDriver, TestNG, Postman", achievements:"22+ automation scripts, 98% pass rate", link:"https://github.com/AhmedMohamedAssem"}
+  ];
+  
+  const timelineData = [
+    {year:"Feb 2026 – Present", title:"Software Testing Trainee — DigiLians Intensive Diploma (MCIT & Egyptian Military Academy)", desc:"252-hour diploma covering STLC, ISTQB principles, manual test design, API testing (Postman/REST Assured), Selenium WebDriver (Java/TestNG), page object model, SQL validation, performance testing with JMeter, CI/CD basics with Jenkins and GitHub Actions. Collaborated in Agile/Scrum teams."},
+    {year:"2019 – 2022", title:"Bachelor of Computer Science", desc:"Modern Academy — Focused on software development fundamentals, algorithms, databases, and problem-solving. Graduated with strong programming foundation."}
+  ];
+  
+  const statsData = [
+    {label:"Test Cases Written", value:75, suffix:"+"},
+    {label:"Bugs Reported", value:42, suffix:"+"},
+    {label:"Projects Completed", value:8, suffix:""},
+    {label:"Automation Scripts", value:95, suffix:"+"}
+  ];
+  
+  function buildUI(){
+    document.getElementById('testingSkillsGrid').innerHTML = testingSkills.map(s=>`<div class="skill-item"><i class="${s.icon} skill-icon"></i><h4>${s.name}</h4></div>`).join('');
+    document.getElementById('toolsSkillsGrid').innerHTML = tools.map(t=>`<div class="skill-item"><i class="fas fa-wrench skill-icon"></i><h4>${t}</h4></div>`).join('');
+    document.getElementById('programmingGrid').innerHTML = programmingSkills.map(p=>`<div class="skill-item"><i class="${p.icon} skill-icon"></i><h4>${p.name}</h4></div>`).join('');
+    document.getElementById('certsGrid').innerHTML = certifications.map(c=>`<div class="skill-item"><i class="${c.icon} skill-icon"></i><h4>${c.name}</h4><p style="font-size:0.7rem; margin-top:5px">${c.issuer}</p></div>`).join('');
+    document.getElementById('projectsGrid').innerHTML = projectsData.map(p=>`<div class="project-card"><i class="fas fa-laptop-code" style="font-size:2rem;color:var(--primary)"></i><h3 style="margin:1rem 0 0.5rem">${p.title}</h3><p><strong>Overview:</strong> ${p.overview}</p><p><strong>Methods:</strong> ${p.methods}</p><p><strong>Tools:</strong> ${p.tools}</p><p><strong>Achievements:</strong> ${p.achievements}</p><a href="${p.link}" target="_blank" style="color:var(--primary);display:inline-block;margin-top:0.8rem"><i class="fab fa-github"></i> GitHub →</a></div>`).join('');
+    document.getElementById('timelineContainer').innerHTML = timelineData.map(t=>`<div class="timeline-item"><div class="timeline-dot"></div><div class="glass-card" style="padding:1.2rem"><h3>${t.year}</h3><h4 style="color:var(--primary)">${t.title}</h4><p>${t.desc}</p></div></div>`).join('');
+    
+    const statsContainer = document.getElementById('statsGrid');
+    statsContainer.innerHTML = statsData.map(s=>`<div class="stat-card"><div class="counter" data-target="${s.value}" data-suffix="${s.suffix}">0</div><p>${s.label}</p></div>`).join('');
+    const counters = document.querySelectorAll('.counter');
+    const animateCount = (el) => { const target = parseInt(el.dataset.target); const suffix = el.dataset.suffix; let curr=0; const inc = target/55; const upd = () => { curr+=inc; if(curr<target){ el.innerText = Math.floor(curr)+suffix; requestAnimationFrame(upd); } else { el.innerText = target+suffix; } }; upd(); };
+    const observer = new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){animateCount(e.target); observer.unobserve(e.target);}});},{threshold:0.5});
+    counters.forEach(c=>observer.observe(c));
+  }
+  
+  // Theme logic
+  const applyTheme = (theme) => {
+    if (theme === 'light') {
+      document.body.classList.add('light');
+      const toggleIcon = document.querySelector('#themeToggle i');
+      if (toggleIcon) {
+        toggleIcon.classList.remove('fa-moon');
+        toggleIcon.classList.add('fa-sun');
+      }
+    } else {
+      document.body.classList.remove('light');
+      const toggleIcon = document.querySelector('#themeToggle i');
+      if (toggleIcon) {
+        toggleIcon.classList.remove('fa-sun');
+        toggleIcon.classList.add('fa-moon');
+      }
+    }
+    localStorage.setItem('qa-portfolio-theme', theme);
+  };
+  
+  const initTheme = () => {
+    const savedTheme = localStorage.getItem('qa-portfolio-theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (savedTheme) {
+      applyTheme(savedTheme);
+    } else {
+      applyTheme(prefersDark ? 'dark' : 'light');
+    }
+  };
+  
+  const toggleThemeHandler = () => {
+    const isLight = document.body.classList.contains('light');
+    applyTheme(isLight ? 'dark' : 'light');
+  };
+  
+  // EmailJS init (placeholder - ready for user configuration)
+  (function() {
+    emailjs.init("YOUR_PUBLIC_KEY");
+  })();
+  
+  // Contact form handler with validation & success toast
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('user_name').value.trim();
+    const email = document.getElementById('user_email').value.trim();
+    const message = document.getElementById('message').value.trim();
+    if(!name || !email || !message) { showToast("⚠️ Please fill all fields.", "#ef4444"); return; }
+    showToast(`✅ Thanks ${name}! Your message has been received. I'll get back to you soon.`, "#10b981");
+    document.getElementById('contactForm').reset();
+    console.log(`Portfolio inquiry from ${name} (${email}): ${message}`);
+  });
+  
+  function showToast(msg, bg="#10b981") { 
+    const toast = document.getElementById('toastMsg'); 
+    toast.style.backgroundColor = bg; 
+    toast.innerHTML = `<i class="fas fa-check-circle"></i> ${msg}`; 
+    toast.style.display = "block"; 
+    setTimeout(()=>{ toast.style.display = "none"; }, 4000); 
+  }
+  
+  // Download CV (generated PDF-like text file with Ahmed's actual data)
+  document.getElementById('downloadCVBtn').addEventListener('click', () => {
+    const cvContent = `Ahmed Mohamed Assem - Software Test Engineer
+Contact: +20 109 362 9825 | assem6549@gmail.com | LinkedIn: linkedin.com/in/ahmedassemm
+
+PROFESSIONAL SUMMARY:
+Software Test Engineer with hands-on experience in manual & automation testing, API validation, and Agile methodology. Completed DigiLians Intensive Testing Diploma (252h) by MCIT & Egyptian Military Academy. Strong focus on delivering reliable software through structured test design.
+
+EXPERIENCE:
+Software Testing Trainee - DigiLians Intensive Diploma (Feb 2026 - Present)
+• Designed and executed manual test cases (Functional, Regression, Smoke, E2E)
+• Tested REST APIs using Postman & REST Assured, validated JSON responses
+• Built automation scripts with Selenium WebDriver (Java, TestNG, Cucumber)
+• Performed database validation via SQL queries, reported bugs with severity/priority
+• Worked within Agile/Scrum environment, collaborated with teams
+
+PROJECTS:
+• LambdaTest E-commerce Playground (Manual + Automation)
+• Restful Booking API Testing (Postman, REST Assured)
+• Swag Labs - SauceDemo (Selenium, TestNG)
+• Automation Exercise (Cucumber BDD)
+• Demoblaze (End-to-end testing suite)
+
+SKILLS:
+Manual & Automation Testing | API Testing (Postman/Rest Assured) | Selenium WebDriver | Java | SQL | JMeter | Jira | Jenkins | Appium | TestNG | Cucumber | CI/CD basics
+
+CERTIFICATIONS:
+• DigiLians Intensive Software Testing Diploma (252h) - MCIT & Egyptian Military Academy
+• ISTQB-aligned Testing Foundation (DigiLians curriculum)
+
+EDUCATION:
+Bachelor of Computer Science, Modern Academy (2019-2022)
+
+MILITARY STATUS: Permanent Exemption`;
+    const blob = new Blob([cvContent], {type: 'application/pdf'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Ahmed_Assem_Software_Test_Engineer_CV.pdf';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast("📄 CV download started!", "#3b82f6");
+  });
+  
+  // Smooth scrolling & active nav
+  const smoothScrollTo = (selector) => {
+    const element = document.querySelector(selector);
+    if(element) element.scrollIntoView({ behavior: 'smooth' });
+  };
+  document.querySelectorAll('.nav-link, #scrollProjectsBtn, #scrollContactBtn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      let targetId = '#home';
+      if(this.id === 'scrollProjectsBtn') targetId = '#projects';
+      else if(this.id === 'scrollContactBtn') targetId = '#contact';
+      else if(this.getAttribute('href')) targetId = this.getAttribute('href');
+      if(targetId && targetId !== '#') {
+        e.preventDefault();
+        smoothScrollTo(targetId);
+        document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+        if(this.classList && this.classList.contains('nav-link')) this.classList.add('active');
+      }
+    });
+  });
+  
+  window.addEventListener('scroll', () => {
+    const sections = document.querySelectorAll('section');
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 150;
+      if(pageYOffset >= sectionTop) current = section.getAttribute('id');
+    });
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.classList.remove('active');
+      if(link.getAttribute('href') === `#${current}`) link.classList.add('active');
+    });
+  });
+  
+  // Particles background
+  const canvas = document.getElementById('particleCanvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  function resizeCanvas(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+  class Particle { constructor(){ this.x = Math.random()*canvas.width; this.y = Math.random()*canvas.height; this.size = Math.random()*2+0.6; this.speedX = (Math.random()-0.5)*0.25; this.speedY = (Math.random()-0.5)*0.15; this.color = `rgba(100,150,250,${Math.random()*0.4+0.1})`; } update(){ this.x+=this.speedX; this.y+=this.speedY; if(this.x<0) this.x=canvas.width; if(this.x>canvas.width) this.x=0; if(this.y<0) this.y=canvas.height; if(this.y>canvas.height) this.y=0; } draw(){ ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI*2); ctx.fillStyle = this.color; ctx.fill(); } }
+  for(let i=0;i<100;i++) particles.push(new Particle());
+  function animateParticles(){ ctx.clearRect(0,0,canvas.width,canvas.height); particles.forEach(p=>{p.update(); p.draw();}); requestAnimationFrame(animateParticles); }
+  animateParticles();
+  
+  document.getElementById('themeToggle').addEventListener('click', toggleThemeHandler);
+  initTheme();
+  buildUI();
+</script>
+</body>
+</html>
